@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Diagnostic - Hridoy LMS</title>
+<style>
+body{font-family:monospace;background:#1a1a2e;color:#0f0;padding:20px;max-width:800px;margin:0 auto;}
+.box{background:#16213e;padding:15px;border-radius:8px;margin:10px 0;border:1px solid #0f3460;}
+.ok{color:#00ff88;}.err{color:#ff4444;}.warn{color:#ffaa00;}
+button{background:#0f3460;color:#fff;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;font-family:monospace;}
+button:hover{background:#e94560;}
+#log{white-space:pre-wrap;font-size:13px;line-height:1.6;}
+h2{color:#e94560;}
+</style>
+</head>
+<body>
+<h1>🔧 Payment Diagnostic Tool</h1>
+<p>এই পেজটি payment সিস্টেমের প্রতিটি ধাপ পরীক্ষা করবে।</p>
+
+<div class="box">
+<button onclick="runTest()">▶ Run Full Diagnostic</button>
+</div>
+
+<div class="box">
+<div id="log">Click the button above to start...</div>
+</div>
+
+<script>
+function log(msg, type){
+  var el = document.getElementById('log');
+  var color = type === 'ok' ? 'color:#00ff88' : type === 'err' ? 'color:#ff4444' : type === 'warn' ? 'color:#ffaa00' : 'color:#ccc';
+  el.innerHTML += '<div style="'+color+'">'+msg+'</div>';
+  el.scrollTop = el.scrollHeight;
+}
+
+function clearLog(){document.getElementById('log').innerHTML='';}
+
+async function runTest(){
+  clearLog();
+  log('═══════════════════════════════════','warn');
+  log('  PAYMENT DIAGNOSTIC STARTED','warn');
+  log('═══════════════════════════════════\n','warn');
+
+  // Step 1: Check login
+  log('Step 1: Checking login status...');
+  try {
+    var me = await fetch('/api/me', {credentials:'include'}).then(r=>r.json());
+    if(me.ok && me.user){
+      log('  ✅ Logged in as: '+me.user.username+' ('+me.user.role+')','ok');
+      log('  Email: '+me.user.email);
+      log('  Enrolled: '+JSON.stringify(me.user.enrolledCourses));
+    } else {
+      log('  ❌ NOT logged in! Please login first.','err');
+      log('  → Go to: http://localhost:3000/login.html','err');
+      return;
+    }
+  } catch(e) {
+    log('  ❌ Error checking login: '+e.message,'err');
+    return;
+  }
+
+  // Step 2: Check cart
+  log('\nStep 2: Checking cart...');
+  try {
+    var cart = await fetch('/api/me', {credentials:'include'}).then(r=>r.json());
+    var items = cart.cart || [];
+    if(items.length > 0){
+      log('  ✅ Cart has '+items.length+' item(s):','ok');
+      items.forEach(function(c){
+        log('     - '+c.title+' ('+c.price+'.00\u09F3)');
+      });
+    } else {
+      log('  ⚠️ Cart is EMPTY!','warn');
+      log('  → Adding a course to cart for testing...');
+      var addRes = await fetch('/api/cart', {
+        method:'POST', credentials:'include',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({courseId:'c1'})
+      }).then(r=>r.json());
+      if(addRes.ok){
+        log('  ✅ Added c1 to cart','ok');
+        if(addRes.added === false){
+          log('  ⚠️ Note: '+addRes.reason,'warn');
+          if(addRes.reason === 'enrolled'){
+            log('  ❌ You are already enrolled in all courses!','err');
+            log('  → Create a new user account to test payment.','err');
+            return;
+          }
+        }
+      } else {
+        log('  ❌ Could not add to cart: '+(addRes.error||'unknown'),'err');
+        return;
+      }
+    }
+  } catch(e) {
+    log('  ❌ Error checking cart: '+e.message,'err');
+    return;
+  }
+
+  // Step 3: Check payment.json configuration
+  log('\nStep 3: Checking payment gateway config...');
+  try {
+    var pm = await fetch('/api/payment/methods').then(r=>r.json());
+    if(pm.ok){
+      log('  Payment API: OK');
+      log('  Live mode: '+(pm.liveMode?'YES ✅':'NO ❌'), pm.liveMode?'ok':'err');
+      log('  Manual mode: '+(pm.manualMode?'YES':'NO'));
+      if(!pm.liveMode){
+        log('\n  ❌ PROBLEM FOUND: SSLCommerz is NOT configured!','err');
+        log('  → Check payment.json file has storeId and storePassword','err');
+        log('  → File should be in: lms-site/payment.json','err');
+        log('  → Current values should NOT be empty strings','err');
+        return;
+      }
+    }
+  } catch(e) {
+    log('  ❌ Error: '+e.message,'err');
+    return;
+  }
+
+  // Step 4: Try payment initiation
+  log('\nStep 4: Testing payment initiation...');
+  log('  Calling /api/payment/initiate...');
+  try {
+    var res = await fetch('/api/payment/initiate', {
+      method:'POST', credentials:'include',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({})
+    });
+    var data = await res.json();
+    log('  Response status: '+res.status);
+    log('  Response data: '+JSON.stringify(data).slice(0,300));
+
+    if(data.ok && data.redirectUrl){
+      log('\n  ✅ SUCCESS! Payment URL received!','ok');
+      log('  Redirect URL: '+data.redirectUrl.slice(0,80)+'...','ok');
+      log('\n  → If browser is NOT redirecting, the problem is in address.html JavaScript.','warn');
+      log('  → Make sure you updated address.html with the latest version.','warn');
+      log('\n  [Click below to test redirect manually]','warn');
+      var btn = document.createElement('button');
+      btn.textContent = '🔗 Go to SSLCommerz';
+      btn.style.marginTop = '10px';
+      btn.onclick = function(){ window.open(data.redirectUrl, '_blank'); };
+      document.getElementById('log').appendChild(btn);
+    } else if(data.ok && !data.redirectUrl){
+      log('\n  ⚠️ Order created but NO redirect URL!','warn');
+      log('  Mode: '+data.mode);
+      log('  This means SSLCommerz did not return a payment page.','warn');
+    } else {
+      log('\n  ❌ FAILED!','err');
+      log('  Error: '+(data.error||'unknown error'),'err');
+      if(data.error && data.error.includes('not configured')){
+        log('\n  SOLUTION: Add SSLCommerz credentials to payment.json','err');
+      }
+      if(data.error && data.error.includes('cart is empty')){
+        log('\n  SOLUTION: Add a course to cart first','err');
+      }
+    }
+  } catch(e) {
+    log('  ❌ Network error: '+e.message,'err');
+  }
+
+  log('\n═══════════════════════════════════','warn');
+  log('  DIAGNOSTIC COMPLETE','warn');
+  log('═══════════════════════════════════','warn');
+}
+</script>
+</body>
+</html>

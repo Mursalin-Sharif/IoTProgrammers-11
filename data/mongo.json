@@ -1,0 +1,12 @@
+{
+  "_comment": "MongoDB Alada JSON Config - Ei file edit kore MongoDB connect korba",
+  "enabled": true,
+  "uri": "mongodb+srv://lms-site:xy2eRf8uf4Ywru9n@cluster0.tdrrfjz.mongodb.net/",
+  "atlas_example": "mongodb+srv://lms-site:xy2eRf8uf4Ywru9n@cluster0.tdrrfjz.mongodb.net//hridoy_lms?retryWrites=true&w=majority",
+  "options": {
+    "serverSelectionTimeoutMS": 5000,
+    "autoCreate": true
+  },
+  "fallback_to_json": true,
+  "description": "Jodi MongoDB connect fail hoy, auto JSON file DB (data/*.json) use hobe. Kono error hobena."
+}

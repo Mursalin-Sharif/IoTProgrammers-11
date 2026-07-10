@@ -1,0 +1,222 @@
+
+/* --- 3. Header Action Buttons --- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Shopping Cart Link */
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b21a8; /* Purple tint matching your cart icon */
+    font-weight: 500;
+    font-size: 15px;
+}
+
+/* Login Button Accent */
+.login-btn {
+    background-color: #6b21a8;
+    color: #ffffff !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.login-btn:hover {
+    background-color: #581c87;
+}
+
+/* Contact Us Button Accent */
+.contact-btn {
+    background-color: #1a68f0;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(26, 104, 240, 0.2);
+}
+
+.contact-btn:hover {
+    background-color: #0046e8;
+    transform: translateY(-1px);
+}
+
+/* Mobile Toggle Hamburger (Hidden on desktop layout) */
+.mobile-toggle {
+    display: none;
+}
+
+/* --- 4. Main Auth Viewport & Card Content --- */
+.auth-viewport {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+}
+
+.auth-card-body {
+    padding: 40px 45px;
+}
+
+.auth-card h2 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #1e293b;
+    margin-bottom: 32px;
+}
+
+/* Input Fields Adjustments */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    color: #333333;
+    transition: border-color 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    border-color: #1a68f0;
+}
+
+/* Form Utilities (Remember me & Forgot Password) */
+.form-utilities {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #333333;
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    accent-color: #1a68f0;
+}
+
+.forgot-link {
+    color: #64748b;
+}
+
+.forgot-link:hover {
+    color: #1a68f0;
+}
+
+/* Login Submit Button */
+.btn-submit {
+    width: 100%;
+    background-color: #3b66f5;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #1a68f0;
+}
+
+/* Auth Card Switch Link Panel */
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.register-link {
+    color: #3b66f5;
+    font-weight: 500;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+/* Spacer footer block at base of card component */
+.auth-card-footer-spacer {
+    height: 24px;
+    background-color: #ffffff;
+    border-top: 1px solid #f8fafc;
+}
+
+/* --- 5. Floating Bottom-Right Utility Widget --- */
+.floating-cart-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: #000000;
+    color: #ffffff;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+.floating-cart-widget svg {
+    width: 22px;
+    height: 22px;
+}
+
+.widget-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #10b981;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+}

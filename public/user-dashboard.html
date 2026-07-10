@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard — Hridoy Chowdhury</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="user-dashboard.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div id="auth-gate" class="auth-gate">
+    <div class="auth-gate-card">
+        <i class="fa-solid fa-lock"></i>
+        <h2>Please Log In</h2>
+        <p id="gate-msg">Redirecting to login…</p>
+        <a href="/login.html" class="btn-primary">Go to Login</a>
+    </div>
+</div>
+
+<div class="dash-shell" id="dash-shell" style="display:none;">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark"><i class="fa-solid fa-user-graduate"></i></div>
+            <div>
+                <div class="brand-title">My Dashboard</div>
+                <div class="brand-sub" id="brand-user">Student</div>
+            </div>
+        </div>
+        <nav class="side-nav">
+            <button class="side-item active" data-view="overview"><i class="fa-solid fa-gauge"></i> Overview</button>
+            <button class="side-item" data-view="courses"><i class="fa-solid fa-book-open"></i> My Courses</button>
+            <button class="side-item" data-view="orders"><i class="fa-solid fa-receipt"></i> Order History</button>
+            <button class="side-item" data-view="profile"><i class="fa-solid fa-user"></i> Profile</button>
+            <a href="/student-portal.html" class="side-item-link"><i class="fa-solid fa-table-columns"></i> Full Portal</a>
+        </nav>
+        <div class="side-foot">
+            <a href="/" class="side-link"><i class="fa-solid fa-globe"></i> Website</a>
+            <a href="#" class="side-link" id="ud-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Overview</h1>
+                <p class="crumb" id="page-sub">Your learning at a glance.</p>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-chip" id="user-chip"><i class="fa-solid fa-user"></i> Student</span>
+            </div>
+        </header>
+
+        <section class="view" id="view-overview"></section>
+        <section class="view" id="view-courses" style="display:none;"></section>
+        <section class="view" id="view-orders" style="display:none;"></section>
+        <section class="view" id="view-profile" style="display:none;"></section>
+    </div>
+</div>
+
+<div id="toast-host"></div>
+<script src="main.js"></script>
+<script src="user-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "qa1",
+    "courseId": "c1",
+    "question": "Do I need previous SEO knowledge?",
+    "answer": "No, we start from zero. Module 01 covers fundamentals for complete beginners.",
+    "order": 1
+  },
+  {
+    "id": "qa2",
+    "courseId": "c1",
+    "question": "Will I get certificate?",
+    "answer": "Yes, after completing 100% progress you get a verified certificate.",
+    "order": 2
+  },
+  {
+    "id": "qa3",
+    "courseId": "c2",
+    "question": "How is AEO different from traditional SEO?",
+    "answer": "Traditional SEO optimizes for Google 10 blue links. AEO optimizes for AI answers - concise, structured, factual.",
+    "order": 1
+  }
+]

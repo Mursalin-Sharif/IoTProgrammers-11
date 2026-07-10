@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Successful - Hridoy Chowdhury</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="responsive.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#f0fdf4;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.card{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.08);max-width:460px;width:100%;padding:40px 30px;text-align:center;}
+.check-circle{width:90px;height:90px;border-radius:50%;background:#16a34a;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{0%{transform:scale(0);}70%{transform:scale(1.1);}100%{transform:scale(1);}}
+.check-circle i{font-size:44px;color:#fff;}
+h1{font-size:24px;color:#15803d;margin-bottom:8px;font-weight:800;}
+.sub{color:#666;font-size:15px;margin-bottom:24px;}
+.details{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px;text-align:left;margin-bottom:24px;}
+.detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #dcfce7;font-size:14px;}
+.detail-row:last-child{border-bottom:none;}
+.detail-row .label{color:#64748b;font-weight:500;}
+.detail-row .val{color:#1e293b;font-weight:700;}
+.detail-row .val.txn{font-family:monospace;font-size:13px;background:#dcfce7;padding:2px 8px;border-radius:6px;}
+.btn{display:block;background:#6b21a8;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;margin-bottom:10px;transition:.2s;}
+.btn:hover{background:#581c87;transform:translateY(-1px);}
+.btn-secondary{background:#f1f5f9;color:#475569;font-size:14px;padding:12px;}
+.btn-secondary:hover{background:#e2e8f0;}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="check-circle"><i class="fas fa-check"></i></div>
+<h1>Your payment has been successful</h1>
+<p class="sub">You have been successfully enrolled in the course. You can now access all videos and course materials.</p>
+<div class="details" id="details" style="display:none;">
+<div class="detail-row"><span class="label">Transaction ID</span><span class="val txn" id="txn">—</span></div>
+<div class="detail-row"><span class="label">Course</span><span class="val" id="course">—</span></div>
+<div class="detail-row"><span class="label">Amount  </span><span class="val" id="amount">—</span></div>
+<div class="detail-row"><span class="label">Payment Method</span><span class="val" id="method">—</span></div>
+<div class="detail-row"><span class="label">Date</span><span class="val" id="date">—</span></div>
+</div>
+<a href="/student-portal.html" class="btn"><i class="fas fa-graduation-cap"></i> View My Courses</a>
+<a href="/courses.html" class="btn btn-secondary">Browse More Courses →</a>
+</div>
+<script>
+var p=new URLSearchParams(location.search);
+if(p.get('txn_id')||p.get('tran_id')){
+document.getElementById('details').style.display='block';
+document.getElementById('txn').textContent=p.get('txn_id')||p.get('tran_id')||'—';
+document.getElementById('course').textContent=p.get('course')||'—';
+document.getElementById('amount').textContent=p.get('amount')?Number(p.get('amount')).toLocaleString()+'.00\u09F3':'—';
+document.getElementById('method').textContent=p.get('method')||'—';
+document.getElementById('date').textContent=new Date().toLocaleDateString('bn-BD',{year:'numeric',month:'long',day:'numeric'});
+}
+</script>
+</body>
+</html>

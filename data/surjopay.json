@@ -1,0 +1,34 @@
+{
+  "_comment": "SurjoPay ONLY - Tomar live account thik korar jonno ei file edit koro",
+  "enabled": true,
+  "sandboxMode": true,
+  "username": "mayer_doyashoes",
+  "password": "maye4b8cudkm3shg",
+  "prefix": "MDS",
+  "endpoint": "https://engine.shurjopayment.com",
+  "endpoints": {
+    "sandbox": "https://sandbox.shurjopayment.com",
+    "live": "https://engine.shurjopayment.com"
+  },
+  "live_credentials_example": {
+    "username": "mayer_doyashoes",
+    "password": "maye4b8cudkm3shg",
+    "endpoint": "https://engine.shurjopayment.com",
+    "prefix": "MDS",
+    "sandboxMode": false
+  },
+  "tomar_account_ache_tahole_kivabe_thik_korba": {
+    "step1": "data/surjopay.json open koro",
+    "step2": "username: tomar live username (e.g., sp_live_xxxx) bosao",
+    "step3": "password: tomar live password bosao",
+    "step4": "endpoint: https://engine.shurjopayment.com koro",
+    "step5": "sandboxMode: false koro (live e strict verification)",
+    "step6": "File save, npm start restart",
+    "step7": "Admin panel -> SurjoPay JSON tab -> Test Token -> ✅ hole payment thik"
+  },
+  "return_url": "/api/payment/surjopay/success",
+  "cancel_url": "/api/payment/surjopay/cancel",
+  "ipn_url": "/api/payment/surjopay/ipn",
+  "currency": "BDT",
+  "fixed_for_live": true
+}

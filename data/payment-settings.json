@@ -1,0 +1,27 @@
+{
+  "sslcommerz": {
+    "storeId": "",
+    "storePassword": "",
+    "sandboxMode": true,
+    "enabled": false
+  },
+  "surjopay": {
+    "username": "mayer_doyashoes",
+    "password": "maye4b8cudkm3shg",
+    "prefix": "MDS",
+    "endpoint": "https://engine.shurjopayment.com",
+    "enabled": true,
+    "sandboxMode": true
+  },
+  "manualMode": false,
+  "currency": "BDT",
+  "methods": [
+    {
+      "id": "surjopay",
+      "name": "SurjoPay",
+      "icon": "bolt",
+      "color": "#6b21a8"
+    }
+  ],
+  "_note": "Only SurjoPay thakbe - SSLCommerz and Manual disabled as per user request"
+}

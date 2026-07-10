@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch - Hridoy Chowdhury</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh;
+               user-select: none; -webkit-user-select: none; }
+        .watch-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+        .watch-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+        .watch-head a { color: #94a3b8; text-decoration: none; font-size: 14px; }
+        .watch-head a:hover { color: #fff; }
+        .watch-head h1 { font-size: 22px; font-weight: 700; color: #fff; }
+        .video-stage { position: relative; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+        video { width: 100%; display: block; max-height: 70vh; background: #000; }
+        .wm { position: absolute; pointer-events: none; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.35);
+              text-shadow: 0 1px 4px rgba(0,0,0,.8); z-index: 5; white-space: nowrap; padding: 4px 10px;
+              background: rgba(0,0,0,.15); border-radius: 6px; transition: top 3s ease, left 3s ease; }
+        .video-meta { margin-top: 20px; }
+        .video-meta h2 { font-size: 20px; color: #fff; margin-bottom: 6px; }
+        .video-meta .mod { color: #a78bfa; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+        /* Locked overlay */
+        .locked-overlay { position: absolute; inset: 0; background: rgba(15,23,42,.92); display: flex; flex-direction: column;
+              align-items: center; justify-content: center; text-align: center; padding: 30px; z-index: 20; }
+        .locked-overlay i.big { font-size: 56px; color: #f59e0b; margin-bottom: 18px; }
+        .locked-overlay h3 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+        .locked-overlay p { color: #94a3b8; max-width: 400px; margin-bottom: 22px; line-height: 1.6; }
+        .locked-overlay a.btn { background: #6b21a8; color: #fff; padding: 13px 30px; border-radius: 30px; text-decoration: none; font-weight: 700; }
+        .locked-overlay a.btn:hover { background: #581c87; }
+        /* Message box */
+        .msg-box { padding: 50px 30px; text-align: center; }
+        .msg-box i { font-size: 48px; margin-bottom: 16px; }
+        .msg-box h3 { font-size: 20px; margin-bottom: 10px; }
+        .msg-box p { color: #94a3b8; max-width: 420px; margin: 0 auto 18px; line-height: 1.6; }
+        .msg-box a.btn { display: inline-block; background: #2563eb; color: #fff; padding: 12px 26px; border-radius: 30px; text-decoration: none; font-weight: 700; }
+        .playlist { margin-top: 24px; background: #1e293b; border-radius: 12px; overflow: hidden; }
+        .playlist h3 { padding: 16px 20px; font-size: 15px; border-bottom: 1px solid #334155; }
+        .pl-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #334155; cursor: pointer; color: #cbd5e1; text-decoration: none; }
+        .pl-item:hover { background: #334155; }
+        .pl-item.active { background: #312e81; color: #fff; }
+        .pl-item i { color: #64748b; }
+        .pl-item.active i { color: #a78bfa; }
+        .toast-warning { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #dc2626; color: #fff;
+              padding: 12px 24px; border-radius: 10px; font-weight: 600; z-index: 9999; display: none; }
+        .err-red { color: #dc2626; } .err-amber { color: #f59e0b; }
+    </style>
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body oncontextmenu="return false;">
+<div class="toast-warning" id="warn">⚠️ Recording / downloading this video is not allowed.</div>
+
+<div class="watch-wrap">
+    <div class="watch-head">
+        <a href="/student-portal.html"><i class="fa-solid fa-arrow-left"></i> Back to Portal</a>
+        <h1 id="wtitle">Loading video…</h1>
+    </div>
+
+    <div class="video-stage" id="vstage">
+        <div class="msg-box"><i class="fa-solid fa-spinner fa-spin" style="color:#64748b;"></i><p style="margin-top:14px;">Loading…</p></div>
+    </div>
+
+    <div class="video-meta" id="vmeta" style="display:none;">
+        <div class="mod" id="vmod"></div>
+        <h2 id="vtitle2"></h2>
+    </div>
+
+    <div class="playlist" id="playlist" style="display:none;">
+        <h3><i class="fa-solid fa-list"></i> Course Playlist</h3>
+        <div id="plist"></div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+(async function () {
+    const params = new URLSearchParams(location.search);
+    const vid = params.get('id');
+    const stage = document.getElementById('vstage');
+
+    function showMsg(icon, iconClass, title, text, btnLabel, btnHref) {
+        stage.innerHTML = `<div class="msg-box"><i class="fa-solid ${icon} ${iconClass||''}"></i><h3>${title}</h3><p>${text}</p>${btnLabel?`<a class="btn" href="${btnHref}">${btnLabel}</a>`:''}</div>`;
+    }
+    function showLocked(courseId) {
+        stage.innerHTML = `<div style="aspect-ratio:16/9;position:relative;">
+            <div class="locked-overlay">
+                <i class="fa-solid fa-lock big"></i>
+                <h3>This video is locked</h3>
+                <p>You haven't purchased this course yet. Buy the course to unlock all video lessons, downloadable resources, and lifetime access.</p>
+                <a class="btn" href="/About%20Course.html?id=${courseId}">Buy this Course →</a>
+            </div></div>`;
+    }
+
+    if (!vid) { document.getElementById('wtitle').textContent='No Video'; showMsg('fa-circle-exclamation','err-amber','No video selected','Please open a video from the course page.','Browse Courses','/courses.html'); return; }
+
+    // 1) Must be logged in
+    const me = await API.get('/api/me');
+    if (!me.ok || !me.data.user) {
+        document.getElementById('wtitle').textContent = 'Login Required';
+        showMsg('fa-right-to-bracket','err-amber','Please log in','You need an account to watch course videos.','Go to Login','/login.html');
+        return;
+    }
+    const watermark = me.data.user.email;
+
+    // 2) Fetch video info (this returns enrolled flag too)
+    const res = await API.get('/api/video?id=' + encodeURIComponent(vid));
+    if (!res.ok) {
+        document.getElementById('wtitle').textContent = 'Video Not Found';
+        showMsg('fa-circle-exclamation','err-red','Video not found','This video may have been removed, or the link is incorrect.','Back to Courses','/courses.html');
+        return;
+    }
+    const { video, enrolled } = res.data;
+    document.getElementById('wtitle').textContent = video.title;
+
+    // 3) ACCESS CONTROL — not purchased => LOCKED
+    if (!enrolled) {
+        showLocked(video.courseId);
+        return;
+    }
+
+    // 4) Determine video source
+    //    - uploaded file => gated /api/video/stream (secure, can't be downloaded)
+    //    - external URL  => play directly
+    let src = '';
+    let isYouTube = false;
+    if (video.file) {
+        src = '/api/video/stream?id=' + encodeURIComponent(video.id);
+    } else if (video.url) {
+        const u = video.url;
+        // detect YouTube
+        const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
+        if (ytMatch) {
+            src = 'https://www.youtube.com/embed/' + ytMatch[1] + '?rel=0&modestbranding=1';
+            isYouTube = true;
+        } else {
+            src = u; // direct mp4 / Vimeo etc.
+        }
+    }
+
+    // 5) No source available
+    if (!src) {
+        showMsg('fa-circle-exclamation','err-amber','Video source missing','This lesson has no video file or URL attached yet. The admin needs to upload a video or add a URL.','Back to Course','/About%20Course.html?id=' + video.courseId);
+        return;
+    }
+
+    // 6) Render player
+    document.title = video.title + ' - Watch';
+    document.getElementById('vmeta').style.display = 'block';
+    document.getElementById('vmod').textContent = video.module || 'Course';
+    document.getElementById('vtitle2').textContent = video.title;
+
+    if (isYouTube) {
+        // YouTube embed (iframe) — protection via watermark overlay + disable related
+        stage.innerHTML = `
+            <div style="position:relative;">
+                <iframe id="player" src="${src}" style="width:100%;aspect-ratio:16/9;border:0;display:block;" allow="encrypted-media" allowfullscreen></iframe>
+                <div class="wm" id="wm">${watermark}  •  ${new Date().toLocaleDateString()}</div>
+            </div>`;
+    } else {
+        // HTML5 video player (for direct mp4 + uploaded files)
+        stage.innerHTML = `
+            <div style="position:relative;">
+                <video id="player" controls controlsList="nodownload noplaybackrate nofullscreen" disablepictureinpicture playsinline>
+                    <source src="${src}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="wm" id="wm">${watermark}  •  ${new Date().toLocaleDateString()}</div>
+            </div>`;
+        const v = document.getElementById('player');
+        // error handler — if video fails to load (e.g. broken URL)
+        v.addEventListener('error', () => {
+            showMsg('fa-circle-exclamation','err-red','Video failed to load','The video could not be played. The file or URL may be broken. Please contact support or try again later.','Back to Course','/About%20Course.html?id=' + video.courseId);
+        });
+        // Block right-click on video
+        v.addEventListener('contextmenu', (e) => e.preventDefault());
+        // Drag prevention
+        v.addEventListener('dragstart', (e) => e.preventDefault());
+    }
+
+    // ---- PROTECTION LAYER (keyboard) ----
+    document.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (e.ctrlKey || e.metaKey) {
+            if (['s','u','c','p','j','i'].includes(k)) { e.preventDefault(); flashWarn(); }
+        }
+        if (e.key === 'PrintScreen') { flashWarn(); try { navigator.clipboard.writeText(''); } catch(e){} }
+        if (e.key === 'F12') { e.preventDefault(); flashWarn(); }
+    });
+
+    // Moving watermark (anti screen-capture identification)
+    const wm = document.getElementById('wm');
+    if (wm) {
+        let pos = 0;
+        const positions = [
+            { top: '10%', left: '8%' }, { top: '70%', left: '15%' },
+            { top: '30%', left: '60%' }, { top: '80%', left: '50%' },
+            { top: '15%', left: '75%' }, { top: '55%', left: '25%' },
+        ];
+        setInterval(() => {
+            pos = (pos + 1) % positions.length;
+            wm.style.top = positions[pos].top;
+            wm.style.left = positions[pos].left;
+        }, 3000);
+    }
+
+    function flashWarn() {
+        const w = document.getElementById('warn');
+        w.style.display = 'block';
+        clearTimeout(window._wt);
+        window._wt = setTimeout(() => { w.style.display = 'none'; }, 2500);
+    }
+
+    // ---- Playlist (other videos in same course) ----
+    const plRes = await API.get('/api/videos?courseId=' + encodeURIComponent(video.courseId));
+    if (plRes.ok && plRes.data.videos.length) {
+        document.getElementById('playlist').style.display = 'block';
+        document.getElementById('plist').innerHTML = plRes.data.videos.map(v => `
+            <a class="pl-item ${v.id === video.id ? 'active' : ''}" href="watch.html?id=${v.id}">
+                <i class="fa-solid ${v.id === video.id ? 'fa-circle-play' : 'fa-play'}"></i>
+                <span style="flex:1;">${v.title}</span>
+                <span style="color:#64748b;font-size:12px;">${v.duration || ''}</span>
+            </a>`).join('');
+    }
+})();
+</script>
+</body>
+</html>

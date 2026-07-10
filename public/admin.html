@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Hridoy Chowdhury LMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<!-- Auth gate overlay -->
+<div id="auth-gate" class="auth-gate">
+    <div class="auth-gate-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h2>Admin Access</h2>
+        <p id="gate-msg">Verifying your session…</p>
+        <a href="/login.html" class="btn-primary">Go to Login</a>
+    </div>
+</div>
+
+<div class="admin-shell" id="admin-shell" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">HC</div>
+            <div>
+                <div class="brand-title">Admin Panel</div>
+                <div class="brand-sub">LMS Control</div>
+            </div>
+        </div>
+        <nav class="side-nav">
+            <button class="side-item active" data-view="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+            <button class="side-item" data-view="users"><i class="fa-solid fa-users"></i> Users</button>
+            <button class="side-item" data-view="courses"><i class="fa-solid fa-graduation-cap"></i> Courses</button>
+            <button class="side-item" data-view="orders"><i class="fa-solid fa-receipt"></i> Orders</button>
+            <button class="side-item" data-view="messages"><i class="fa-solid fa-envelope"></i> Messages <span class="pill" id="msg-pill">0</span></button>
+            <button class="side-item" data-view="videos"><i class="fa-solid fa-video"></i> Videos</button>
+            <button class="side-item" data-view="blogs"><i class="fa-solid fa-newspaper"></i> Blogs</button>
+            <button class="side-item" data-view="qa"><i class="fa-solid fa-circle-question"></i> Q&amp;A</button>
+            <button class="side-item" data-view="payment"><i class="fa-solid fa-credit-card"></i> Payment Settings</button>
+            <button class="side-item" data-view="surjopay"><i class="fa-solid fa-bolt" style="color:#a855f7;"></i> SurjoPay JSON</button>
+            <button class="side-item" data-view="mongodb"><i class="fa-solid fa-database" style="color:#10b981;"></i> MongoDB JSON</button>
+        </nav>
+        <div class="side-foot">
+            <a href="/" class="side-link"><i class="fa-solid fa-globe"></i> View Website</a>
+            <a href="#" class="side-link" id="admin-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p class="crumb" id="page-sub">Welcome back, overview of your platform.</p>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-chip"><i class="fa-solid fa-user-shield"></i> <span id="admin-name">Admin</span></span>
+            </div>
+        </header>
+
+        <section class="view" id="view-dashboard"></section>
+        <section class="view" id="view-users" style="display:none;"></section>
+        <section class="view" id="view-courses" style="display:none;"></section>
+        <section class="view" id="view-orders" style="display:none;"></section>
+        <section class="view" id="view-messages" style="display:none;"></section>
+        <section class="view" id="view-videos" style="display:none;"></section>
+        <section class="view" id="view-blogs" style="display:none;"></section>
+        <section class="view" id="view-qa" style="display:none;"></section>
+        <section class="view" id="view-payment" style="display:none;"></section>
+        <section class="view" id="view-surjopay" style="display:none;"></section>
+        <section class="view" id="view-mongodb" style="display:none;"></section>
+    </div>
+</div>
+
+<!-- Generic modal -->
+<div class="modal-overlay" id="modal" style="display:none;">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h3 id="modal-title">Modal</h3>
+            <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<div id="toast-host"></div>
+<script src="main.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

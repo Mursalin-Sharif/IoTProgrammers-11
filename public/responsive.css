@@ -1,0 +1,307 @@
+/* ============================================================
+ *  responsive.css — global mobile + tablet fixes
+ *  Loaded on every page (after other styles). Safe overrides.
+ *  Breakpoints: 1024px (tablet landscape), 768px (tablet),
+ *               480px (mobile), 360px (small mobile)
+ * ============================================================ */
+
+/* ---- Root: never allow horizontal scroll ---- */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, video, svg, iframe { max-width: 100%; height: auto; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ============================================================
+ *  TABLET (max-width: 1024px)
+ * ============================================================ */
+@media (max-width: 1024px) {
+  /* Admin + dashboard: collapse sidebar to top bar */
+  .admin-shell, .dash-shell {
+    grid-template-columns: 1fr !important;
+  }
+  .admin-shell .sidebar, .dash-shell .sidebar {
+    position: relative !important;
+    height: auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    overflow-x: auto;
+    padding: 12px !important;
+    gap: 4px !important;
+  }
+  .side-nav {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    flex: 1;
+  }
+  .side-item, .side-item-link {
+    white-space: nowrap;
+  }
+  .side-foot {
+    border-top: none !important;
+    width: auto !important;
+    flex-direction: row !important;
+  }
+  .brand { padding: 4px 8px 8px !important; }
+  .main, .view { padding: 20px !important; }
+  .topbar { padding: 16px 20px !important; }
+}
+
+/* ---- Course detail: switch 3-col to stacked before tablet portrait ---- */
+@media (max-width: 1024px) {
+  main.max-w-7xl > .grid.grid-cols-1.lg\:grid-cols-3,
+  main.max-w-7xl > .grid[class*="lg:grid-cols-3"] {
+    grid-template-columns: 1fr !important;
+  }
+  main.max-w-7xl .lg\:col-span-2,
+  main.max-w-7xl [class*="lg:col-span-2"] {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ---- Header: compact actions on mid-size screens (prevent overflow) ---- */
+@media (max-width: 1100px) {
+  .header-container { flex-wrap: wrap; gap: 10px; }
+  .header-actions { gap: 10px !important; flex-wrap: nowrap; }
+  .cart-link span { display: none; }            /* hide "Cart" text, keep icon */
+  .contact-btn span:first-child { font-size: 13px; }
+  .contact-btn { padding: 8px 14px !important; }
+  .login-btn { padding: 8px 14px !important; font-size: 13px !important; }
+  .main-navigation { order: 3; flex-basis: 100%; }  /* nav wraps to next line */
+  .nav-menu { flex-wrap: wrap; gap: 4px 12px; }
+}
+
+/* ============================================================
+ *  TABLET PORTRAIT / SMALL TABLET (max-width: 768px)
+ * ============================================================ */
+@media (max-width: 768px) {
+  /* Stats grids: 2 columns on tablet */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .stat-card { padding: 16px !important; }
+  .stat-card h3 { font-size: 22px !important; }
+
+  /* Modal: full-width, less padding */
+  .modal-card {
+    max-width: 100% !important;
+    margin: 0 8px !important;
+    max-height: 88vh !important;
+  }
+  .modal-body { padding: 18px !important; }
+  .form-row { grid-template-columns: 1fr !important; }
+
+  /* Course detail: constrain widths on tablet */
+  main.max-w-7xl { max-width: 100% !important; }
+  main.max-w-7xl > .grid { gap: 24px !important; }
+
+  /* Course detail: stack sidebar below content (Tailwind grid fix) */
+  .grid.lg\:grid-cols-3, [class*="lg:grid-cols-3"] { grid-template-columns: 1fr !important; }
+  .lg\:col-span-2, [class*="lg:col-span-2"] { grid-column: span 1 !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+  .lg\:sticky, [class*="lg:sticky"] { position: relative !important; top: auto !important; }
+  .lg\:col-span-2.space-y-6 > * { max-width: 100%; }
+
+  /* About Course: tabs scroll horizontally */
+  .border-b.border-gray-200 nav, nav.flex.space-x-8, nav.flex.space-x-6 {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+  .tab-btn { white-space: nowrap; padding: 12px 10px !important; }
+
+  /* Panels */
+  .panel { border-radius: 12px !important; }
+  .panel-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px;
+    padding: 14px 16px !important;
+  }
+
+  /* Hero headings shrink */
+  h1 { font-size: 26px !important; }
+  h2 { font-size: 20px !important; }
+
+  /* Footer link columns: 2 per row */
+  .footer-links-tier {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .footer-top-tier {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+}
+
+/* ============================================================
+ *  MOBILE (max-width: 480px)
+ * ============================================================ */
+@media (max-width: 480px) {
+  /* Stats: single column */
+  .stats-grid { grid-template-columns: 1fr !important; }
+
+  /* Admin sidebar: compact icon row */
+  .admin-shell .sidebar, .dash-shell .sidebar {
+    flex-direction: column !important;
+  }
+  .side-nav { flex-direction: row !important; overflow-x: auto; width: 100%; }
+  .side-item, .side-item-link { font-size: 0; padding: 10px 12px; }
+  .side-item i, .side-item-link i { font-size: 18px; }
+  .side-item .pill { display: none; }
+
+  /* Header actions: hide text, show icons only */
+  .header-actions .cart-link span,
+  .header-actions .login-btn,
+  .header-actions .contact-btn span:not(svg) {
+    font-size: 0;
+  }
+  .header-actions { gap: 10px !important; }
+
+  /* Tables: make them scrollable cards */
+  .table-wrap, .app-ui-table-scroller {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table { min-width: 480px; }
+  th, td { padding: 10px 12px !important; font-size: 13px !important; }
+
+  /* Buttons: full-width stack */
+  .panel-head .btn { width: 100%; justify-content: center; }
+
+  /* Modal actions: stack */
+  .modal-actions { flex-direction: column-reverse !important; }
+  .modal-actions .btn { width: 100%; justify-content: center; }
+
+  /* Course cards: single column */
+  .course-grid, .courses-grid, .blog-grid, .testimonials-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Watch page */
+  .watch-wrap { padding: 12px !important; }
+  .watch-head { flex-direction: column; align-items: flex-start !important; gap: 8px; }
+  .watch-head h1 { font-size: 18px !important; }
+  video { max-height: 50vh !important; }
+
+  /* Cart */
+  .cart-grid { grid-template-columns: 1fr !important; }
+  .cart-item { flex-wrap: wrap; }
+  .cart-item img { width: 70px !important; height: 50px !important; }
+  .cart-summary { position: relative !important; top: auto !important; }
+
+  /* Auth pages */
+  .auth-card { max-width: 100% !important; }
+  .auth-card-body { padding: 24px 20px !important; }
+
+  /* Contact page */
+  .contact-container { grid-template-columns: 1fr !important; }
+
+  /* Footer: single column */
+  .footer-links-tier { grid-template-columns: 1fr !important; }
+  .footer-container { padding: 0 16px !important; }
+
+  /* Hero */
+  h1 { font-size: 22px !important; }
+
+  /* Course detail page: prevent overflow on mobile */
+  main.max-w-7xl { max-width: 100% !important; padding: 16px !important; }
+  main.max-w-7xl > .grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+  main.max-w-7xl .aspect-video { width: 100% !important; }
+  main.max-w-7xl .space-y-6 > div { max-width: 100% !important; overflow: hidden; }
+  .prose { max-width: 100% !important; }
+  .prose p, .prose ul { word-wrap: break-word; overflow-wrap: break-word; }
+
+  /* Enroll banner */
+  #enroll-banner .flex { flex-direction: column !important; gap: 12px !important; }
+
+  /* Admin stat-card icons smaller */
+  .stat-card .ico { width: 38px !important; height: 38px !important; font-size: 16px !important; }
+}
+
+/* ============================================================
+ *  SMALL MOBILE (max-width: 360px)
+ * ============================================================ */
+@media (max-width: 360px) {
+  .topbar { padding: 14px 12px !important; }
+  .view, .main { padding: 14px 12px !important; }
+  h1 { font-size: 19px !important; }
+  .stat-card h3 { font-size: 20px !important; }
+}
+
+/* ---- Touch-friendly: bigger tap targets on mobile ---- */
+@media (max-width: 768px) {
+  button, .btn, a.btn, input[type="submit"], .btn-card-action {
+    min-height: 44px;
+  }
+  .side-item, .side-item-link { min-height: 44px; }
+}
+
+/* ---- Fix: prevent input zoom on iOS (font-size >= 16px) ---- */
+@media (max-width: 768px) {
+  input[type="text"], input[type="email"], input[type="password"],
+  input[type="tel"], input[type="number"], input[type="search"],
+  select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ---- Admin enroll section responsive ---- */
+@media (max-width: 768px) {
+  .enroll-row { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
+  .enroll-controls { width: 100%; justify-content: space-between; }
+  .prog-wrap input[type=range] { width: 100px !important; }
+}
+
+/* ============================================================
+ *  STUDENT PORTAL (app-dash-*) mobile fixes
+ * ============================================================ */
+@media (max-width: 768px) {
+  .app-dash-layout-container { grid-template-columns: 1fr !important; min-height: auto !important; }
+  .app-dash-sidebar {
+    border-right: none !important;
+    border-bottom: 1px solid var(--app-clr-border) !important;
+    padding: 16px !important;
+    position: sticky; top: 0; z-index: 10;
+    background: var(--app-clr-card-bg) !important;
+    max-height: 60vh; overflow-y: auto;
+  }
+  .app-dash-nav-menu { flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; }
+  .app-dash-nav-item a { padding: 8px 12px !important; font-size: 13px !important; gap: 6px !important; }
+  .app-dash-nav-item a i { font-size: 14px !important; width: auto !important; }
+  .app-dash-main-viewport { padding: 20px 16px !important; }
+  .app-dash-view-header h1 { font-size: 22px !important; }
+  .app-dash-stats-grid { grid-template-columns: 1fr !important; gap: 14px !important; margin-bottom: 24px !important; }
+  .app-dash-cards-layout { grid-template-columns: 1fr !important; }
+  .app-card-course-strip { flex-direction: column !important; }
+  .app-card-img-container { width: 100% !important; aspect-ratio: 16/9 !important; }
+  .app-card-body-content { padding: 12px 0 0 !important; width: 100%; }
+  .app-form-grid { grid-template-columns: 1fr !important; }
+  .app-form-group.app-full-width { grid-column: span 1 !important; }
+  .app-settings-tab-nav {
+    flex-direction: row !important; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    gap: 16px !important; white-space: nowrap;
+  }
+  .app-settings-tab-btn { padding: 10px 4px !important; }
+  .app-social-input-wrapper { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
+  .app-social-icon-label { width: 100% !important; }
+  .app-content-panel { padding: 18px !important; }
+}
+
+/* ============================================================
+ *  HEADER / NAVBAR fine-tuning (mobile)
+ * ============================================================ */
+@media (max-width: 480px) {
+  .top-bar { font-size: 12px !important; padding: 6px 12px !important; text-align: center; }
+  .header-container { flex-wrap: wrap; padding: 10px 14px !important; gap: 8px; }
+  .logo-container a { font-size: 18px !important; }
+  .contact-btn { padding: 8px 14px !important; font-size: 13px !important; }
+  .login-btn { padding: 8px 16px !important; font-size: 13px !important; }
+}
+
+/* ---- Print-friendly course content (bonus) ---- */
+@media print {
+  .site-header, .site-footer, .top-bar, .floating-cart-badge, .floating-cart-widget,
+  #enroll-banner, .cart-link, .login-btn, .contact-btn { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}

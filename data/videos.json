@@ -1,0 +1,56 @@
+[
+  {
+    "id": "v1",
+    "courseId": "c1",
+    "title": "Introduction to Modern SEO 2026",
+    "module": "Module 01 - Fundamentals",
+    "duration": "12:45",
+    "url": "https://www.youtube.com/watch?v=3nQNiWdeH2Q",
+    "order": 1
+  },
+  {
+    "id": "v2",
+    "courseId": "c1",
+    "title": "Keyword Research with AI Tools",
+    "module": "Module 01 - Fundamentals",
+    "duration": "22:10",
+    "url": "https://www.youtube.com/watch?v=3nQNiWdeH2Q",
+    "order": 2
+  },
+  {
+    "id": "v3",
+    "courseId": "c1",
+    "title": "On-Page SEO Deep Dive",
+    "module": "Module 02 - On-Page",
+    "duration": "35:20",
+    "url": "",
+    "order": 3
+  },
+  {
+    "id": "v4",
+    "courseId": "c1",
+    "title": "Technical SEO Audit Checklist",
+    "module": "Module 02 - On-Page",
+    "duration": "28:15",
+    "url": "",
+    "order": 4
+  },
+  {
+    "id": "v5",
+    "courseId": "c2",
+    "title": "What is AEO & GEO?",
+    "module": "June 2026",
+    "duration": "18:30",
+    "url": "https://www.youtube.com/watch?v=3nQNiWdeH2Q",
+    "order": 1
+  },
+  {
+    "id": "v6",
+    "courseId": "c2",
+    "title": "Optimizing for ChatGPT Search",
+    "module": "June 2026",
+    "duration": "26:44",
+    "url": "",
+    "order": 2
+  }
+]

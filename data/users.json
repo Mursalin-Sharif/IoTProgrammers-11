@@ -1,0 +1,40 @@
+[
+  {
+    "id": "u_admin",
+    "firstName": "Hridoy",
+    "lastName": "Chowdhury",
+    "username": "admin",
+    "email": "admin@hridoy.com",
+    "passwordHash": "$2a$10$crcbSE25jHgEt4fug3fZ2.q/DUUyrCj16HjIX/nzRN2ZTKp7AQ.46",
+    "role": "admin",
+    "enrolledCourses": [],
+    "cart": [
+      "c1"
+    ],
+    "wishlist": [],
+    "phone": "+8801700000000",
+    "skill": "SEO Expert",
+    "timezone": "Dhaka",
+    "bio": "Top Rated Plus SEO Expert",
+    "createdAt": "2026-07-10T07:19:05.612Z"
+  },
+  {
+    "id": "u_1783683850355_292",
+    "firstName": "MURSALIN",
+    "lastName": "SHARIF",
+    "username": "student1",
+    "email": "mursalinsharif00@gmail.com",
+    "passwordHash": "$2a$10$jV.KA3r2qer3ptsqZseqf.8uofTFaDRQ7TNSNerDuHRJWTEDEuPyq",
+    "role": "student",
+    "enrolledCourses": [
+      "c1"
+    ],
+    "cart": [],
+    "wishlist": [],
+    "phone": "",
+    "skill": "",
+    "timezone": "Dhaka",
+    "bio": "",
+    "createdAt": "2026-07-10T11:44:10.355Z"
+  }
+]

@@ -1,0 +1,146 @@
+
+/* --- 3. Header Action Buttons Formatting --- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Shop Cart Component */
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #7c3aed;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+/* Login Action Link Button */
+.login-btn {
+    background-color: #6b21a8;
+    color: #ffffff;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Contact Us Button Container context */
+.contact-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 26px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.mobile-toggle {
+    display: none;
+}
+
+/* --- 4. Main Auth Panel Component --- */
+.auth-viewport {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+}
+
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 6px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+}
+
+.auth-card-body {
+    padding: 40px 40px 24px 40px;
+}
+
+/* Registration Form Groups & Row Spacers */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e3a8a; /* Deep navy text matching label colors */
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    color: #334155;
+    background-color: #ffffff;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+}
+
+/* Terms Acceptance Elements */
+.terms-container {
+    margin: 28px 0;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 15px;
+    height: 15px;
+}
+
+.terms-link {
+    color: #7c3aed;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* Submitting Button Modifiers */
+.btn-submit {
+    width: 100%;
+    background-color: #3b66f5;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Bottom subtle whitespace element section at lower bounds of auth card */
+.auth-card-footer-spacer {
+    height: 36px;
+    background-color: #fafafa;
+    border-top: 1px solid #f1f5f9;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
