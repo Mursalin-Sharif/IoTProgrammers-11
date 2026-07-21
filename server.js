@@ -15,25 +15,52 @@ const path = require('path');
 const fs = require('fs');
 const mongoose = require('mongoose');
 const net = require('net');
+const path = require('path'); // path মডিউল রিকোয়ার করা নিশ্চিত করুন
+const os = require('os');    // os মডিউল যোগ করা হয়েছে /tmp ব্যবহারের জন্য
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
+// Vercel-এর জন্য ডিরেক্টরি পাথ সেটআপ (নিরাপদ উপায়)
 const DATA_DIR = path.join(__dirname, 'data');
-const UPLOAD_DIR = path.join(__dirname, 'data_uploads', 'videos');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-[DATA_DIR, UPLOAD_DIR, PUBLIC_DIR].forEach(d => { if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true }); });
+// ❌ পুরাতন 'data_uploads' পরিবর্তন করে Vercel-এর রাইটেবল '/tmp' ফোল্ডারে দেওয়া হলো
+const UPLOAD_DIR = path.join(os.tmpdir(), 'data_uploads', 'videos');
+
+// try-catch ব্লক যোগ করা হয়েছে যাতে ফোল্ডার তৈরিতে বাধা পেলেও সার্ভার ক্র্যাশ না করে
+[DATA_DIR, UPLOAD_DIR, PUBLIC_DIR].forEach(d => { 
+    try {
+        if (!fs.existsSync(d)) {
+            fs.mkdirSync(d, { recursive: true }); 
+        }
+    } catch (error) {
+        console.log(`ফোল্ডার তৈরি করা যায়নি (${d}), তবে সার্ভার সচল থাকবে।`);
+    }
+});
 
 function loadJSON(name, fallback) {
   const p = path.join(DATA_DIR, name + '.json');
-  if (!fs.existsSync(p)) { fs.writeFileSync(p, JSON.stringify(fallback, null, 2)); return fallback; }
+  if (!fs.existsSync(p)) { 
+      try {
+          fs.writeFileSync(p, JSON.stringify(fallback, null, 2)); 
+          return fallback;
+      } catch(e) {
+          return fallback; 
+      }
+  }
   try { return JSON.parse(fs.readFileSync(p, 'utf-8')); } catch(e){ return fallback; }
 }
+
 function saveJSON(name, data) {
   const p = path.join(DATA_DIR, name + '.json');
-  fs.writeFileSync(p, JSON.stringify(data, null, 2));
+  try {
+      fs.writeFileSync(p, JSON.stringify(data, null, 2));
+  } catch(e) {
+      console.log("JSON সেভ করা যায়নি (Vercel Read-Only)");
+  }
 }
+
 
 // Defaults
 const DEFAULT_COURSES = [
